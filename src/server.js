@@ -17,6 +17,8 @@ const categoryRoutes = require("./routes/categoryRoutes");
 const subcategoryRoutes = require("./routes/subcategoryRoutes");
 const productRoutes = require("./routes/productRoutes");
 const itemRoutes = require("./routes/itemRoutes");
+const restockRoutes = require("./routes/restockRoutes");
+const brokenProductRoutes = require("./routes/brokenProductRoutes");
 
 app.use("/api/auth", authRoutes);
 
@@ -24,6 +26,8 @@ app.use("/api/categories", categoryRoutes);
 app.use("/api/subcategories", subcategoryRoutes);
 app.use("/api/products", productRoutes);
 app.use("/api/items", itemRoutes);
+app.use("/api/restock", restockRoutes);
+app.use("/api/broken-products", brokenProductRoutes);
 
 app.get("/", (req, res) => {
     res.send("Backend is running 🚀");
