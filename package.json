@@ -7,7 +7,8 @@
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
     "seed:users": "node src/seed/seedUsers.js",
-    "seed:hierarchy": "node src/seed/seedHierarchy.js"
+    "seed:hierarchy": "node src/seed/seedHierarchy.js",
+    "seed:apps": "node src/seed/seedApps.js"
   },
   "keywords": [],
   "author": "",

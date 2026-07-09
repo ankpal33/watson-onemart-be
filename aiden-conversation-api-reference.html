@@ -1,0 +1,537 @@
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Aiden Conversation API Reference</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #1f2328;
+    background: #ffffff;
+    padding: 32px 16px 48px;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+  .subtitle { color: #57606a; font-size: 13px; margin-bottom: 32px; }
+  .base-url {
+    background: #f7f8fa;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-family: "SFMono-Regular", Consolas, monospace;
+    font-size: 13px;
+    margin-bottom: 36px;
+    color: #1f2328;
+  }
+  .base-url span { color: #57606a; margin-right: 8px; font-family: inherit; }
+
+  /* Flow diagram */
+  .flow {
+    background: #f7f8fa;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    padding: 18px 20px;
+    margin-bottom: 36px;
+    font-size: 13px;
+  }
+  .flow h2 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: #57606a; margin-bottom: 12px; }
+  .flow-row { display: flex; align-items: flex-start; gap: 10px; padding: 5px 0; }
+  .flow-row:not(:last-child) { border-bottom: 1px dashed #e5e7eb; }
+  .flow-step { min-width: 160px; font-family: "SFMono-Regular", Consolas, monospace; font-size: 12px; color: #3b82d4; font-weight: 600; }
+  .flow-arrow { color: #57606a; margin-top: 1px; }
+  .flow-desc { color: #1f2328; }
+  .flow-branch { color: #57606a; font-size: 12px; margin-left: 170px; padding-bottom: 4px; }
+
+  /* Endpoint cards */
+  .endpoint { margin-bottom: 40px; }
+  .endpoint-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .method {
+    font-family: "SFMono-Regular", Consolas, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+    letter-spacing: .04em;
+  }
+  .post { background: #dbeafe; color: #1d4ed8; }
+  .get  { background: #dcfce7; color: #15803d; }
+  .path {
+    font-family: "SFMono-Regular", Consolas, monospace;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1f2328;
+  }
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: #57606a;
+    margin: 14px 0 6px;
+  }
+  pre {
+    background: #f7f8fa;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    padding: 14px 16px;
+    font-family: "SFMono-Regular", Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-x: auto;
+    white-space: pre;
+    color: #1f2328;
+  }
+  .key   { color: #0550ae; }
+  .str   { color: #0a3069; }
+  .num   { color: #953800; }
+  .bool  { color: #8250df; }
+  .cmt   { color: #57606a; font-style: italic; }
+  .note {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: #78350f;
+    margin-top: 10px;
+  }
+
+  /* Step ID table */
+  table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 13px; }
+  th {
+    background: #f7f8fa;
+    border: 1px solid #e5e7eb;
+    padding: 8px 12px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 12px;
+    color: #57606a;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+  }
+  td { border: 1px solid #e5e7eb; padding: 8px 12px; vertical-align: top; }
+  td:first-child { font-family: "SFMono-Regular", Consolas, monospace; font-size: 12px; color: #0550ae; white-space: nowrap; }
+  td:nth-child(3) { font-family: "SFMono-Regular", Consolas, monospace; font-size: 12px; }
+  tr:nth-child(even) td { background: #fafafa; }
+
+  .divider { border: none; border-top: 1px solid #e5e7eb; margin: 36px 0; }
+
+  footer {
+    margin-top: 48px;
+    padding-top: 16px;
+    border-top: 1px solid #e5e7eb;
+    text-align: center;
+    font-size: 12px;
+    color: #57606a;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>Aiden Conversation API</h1>
+  <p class="subtitle">Complete request / response reference for Kotlin frontend integration</p>
+
+  <div class="base-url"><span>BASE URL</span>http://&lt;HOST&gt;:3000/api</div>
+
+  
+  <div class="flow">
+    <h2>Conversation Flow</h2>
+    <div class="flow-row">
+      <div class="flow-step">POST /conversation/start</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-desc">Create session · returns <strong>collect_role</strong> step</div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-step">POST /conversation/next</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-desc">step_id: <strong>collect_role</strong> · value: associate | manager | admin → returns <strong>collect_app</strong></div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-step">POST /conversation/next</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-desc">step_id: <strong>collect_app</strong> · value: app id</div>
+    </div>
+    <div class="flow-branch">↳ isSupporting false → <strong>not_supported</strong> (dead end, show helpdesk message)</div>
+    <div class="flow-branch">↳ isSupporting true → <strong>collect_user_id</strong></div>
+    <div class="flow-row">
+      <div class="flow-step">POST /conversation/next</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-desc">step_id: <strong>collect_user_id</strong> · value: MongoDB user _id</div>
+    </div>
+    <div class="flow-branch">↳ user not found → <strong>user_not_found</strong> (re-ask same step)</div>
+    <div class="flow-branch">↳ user found → <strong>collect_issue_type</strong></div>
+    <div class="flow-row">
+      <div class="flow-step">POST /conversation/next</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-desc">step_id: <strong>collect_issue_type</strong> · value: login | network | printing | performance → <strong>troubleshooting_step</strong></div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-step">POST /conversation/next</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-desc">step_id: <strong>troubleshooting_step</strong> · value: "yes" resolves · "no" advances</div>
+    </div>
+    <div class="flow-branch">↳ resolved → <strong>complete</strong></div>
+    <div class="flow-branch">↳ more steps → next <strong>troubleshooting_step</strong></div>
+    <div class="flow-branch">↳ all exhausted → <strong>escalate</strong></div>
+  </div>
+
+  
+  <div class="endpoint">
+    <div class="endpoint-header">
+      <span class="method post">POST</span>
+      <span class="path">/conversation/start</span>
+    </div>
+    <p style="color:#57606a;font-size:13px;margin-bottom:10px">Creates a new conversation session. Call this once when the user opens Aiden.</p>
+
+    <div class="section-label">Request Body</div>
+    <pre><span class="cmt">// All fields optional — send what you have</span>
+{
+  <span class="key">"device_info"</span>: {
+    <span class="key">"platform"</span>:        <span class="str">"android"</span>,
+    <span class="key">"locale"</span>:          <span class="str">"en-US"</span>,
+    <span class="key">"app_version"</span>:     <span class="str">"1.0.0"</span>
+  }
+}</pre>
+
+    <div class="section-label">Response</div>
+    <pre>{
+  <span class="key">"id"</span>:        <span class="str">"6849a1b2c3d4e5f6a7b8c9d0"</span>,   <span class="cmt">// save as session_id for all /next calls</span>
+  <span class="key">"sessionId"</span>: <span class="str">"6849a1b2c3d4e5f6a7b8c9d0"</span>,
+  <span class="key">"status"</span>:    <span class="str">"active"</span>,
+  <span class="key">"step"</span>: {
+    <span class="key">"id"</span>:       <span class="str">"collect_role"</span>,         <span class="cmt">// echo back as step_id in /next</span>
+    <span class="key">"type"</span>:     <span class="str">"collect_role"</span>,
+    <span class="key">"question"</span>: <span class="str">"What is your job role?"</span>,
+    <span class="key">"options"</span>: [
+      { <span class="key">"label"</span>: <span class="str">"Associate"</span>, <span class="key">"value"</span>: <span class="str">"associate"</span> },
+      { <span class="key">"label"</span>: <span class="str">"Manager"</span>,   <span class="key">"value"</span>: <span class="str">"manager"</span>   },
+      { <span class="key">"label"</span>: <span class="str">"Admin"</span>,     <span class="key">"value"</span>: <span class="str">"admin"</span>     }
+    ]
+  }
+}</pre>
+  </div>
+
+  <hr class="divider" />
+
+  
+  <div class="endpoint">
+    <div class="endpoint-header">
+      <span class="method post">POST</span>
+      <span class="path">/conversation/next</span>
+      <span style="color:#57606a;font-size:12px">— step: collect_role</span>
+    </div>
+
+    <div class="section-label">Request Body</div>
+    <pre>{
+  <span class="key">"session_id"</span>: <span class="str">"6849a1b2c3d4e5f6a7b8c9d0"</span>,
+  <span class="key">"step_id"</span>:    <span class="str">"collect_role"</span>,
+  <span class="key">"value"</span>:      <span class="str">"associate"</span>   <span class="cmt">// "associate" | "manager" | "admin"</span>
+}</pre>
+
+    <div class="section-label">Response</div>
+    <pre>{
+  <span class="key">"id"</span>:        <span class="str">"6849a1b2c3d4e5f6a7b8c9d0"</span>,
+  <span class="key">"sessionId"</span>: <span class="str">"6849a1b2c3d4e5f6a7b8c9d0"</span>,
+  <span class="key">"status"</span>:    <span class="str">"active"</span>,
+  <span class="key">"step"</span>: {
+    <span class="key">"id"</span>:       <span class="str">"collect_app"</span>,
+    <span class="key">"type"</span>:     <span class="str">"collect_app"</span>,
+    <span class="key">"question"</span>: <span class="str">"Which application do you need assistance with?"</span>,
+    <span class="key">"options"</span>: [
+      { <span class="key">"label"</span>: <span class="str">"OneMart"</span>, <span class="key">"value"</span>: <span class="str">"onemart"</span>, <span class="key">"isSupporting"</span>: <span class="bool">true</span> }
+      <span class="cmt">// list varies by role — render disabled if isSupporting: false</span>
+    ]
+  }
+}</pre>
+  </div>
+
+  <hr class="divider" />
+
+  
+  <div class="endpoint">
+    <div class="endpoint-header">
+      <span class="method post">POST</span>
+      <span class="path">/conversation/next</span>
+      <span style="color:#57606a;font-size:12px">— step: collect_app</span>
+    </div>
+
+    <div class="section-label">Request Body</div>
+    <pre>{
+  <span class="key">"session_id"</span>: <span class="str">"6849a1b2c3d4e5f6a7b8c9d0"</span>,
+  <span class="key">"step_id"</span>:    <span class="str">"collect_app"</span>,
+  <span class="key">"value"</span>:      <span class="str">"onemart"</span>   <span class="cmt">// use the option.value from the previous response</span>
+}</pre>
+
+    <div class="section-label">Response — if isSupporting: true</div>
+    <pre>{
+  <span class="key">"id"</span>: <span class="str">"..."</span>, <span class="key">"sessionId"</span>: <span class="str">"..."</span>, <span class="key">"status"</span>: <span class="str">"active"</span>,
+  <span class="key">"step"</span>: {
+    <span class="key">"id"</span>:       <span class="str">"collect_user_id"</span>,
+    <span class="key">"type"</span>:     <span class="str">"collect_user_id"</span>,
+    <span class="key">"question"</span>: <span class="str">"Please enter your User ID."</span>
+  }
+}</pre>
+
+    <div class="section-label">Response — if isSupporting: false</div>
+    <pre>{
+  <span class="key">"id"</span>: <span class="str">"..."</span>, <span class="key">"sessionId"</span>: <span class="str">"..."</span>, <span class="key">"status"</span>: <span class="str">"escalated"</span>,
+  <span class="key">"step"</span>: {
+    <span class="key">"id"</span>:       <span class="str">"not_supported"</span>,
+    <span class="key">"type"</span>:     <span class="str">"not_supported"</span>,
+    <span class="key">"question"</span>: <span class="str">"We are not currently supporting &lt;App&gt;. Please connect to the helpdesk."</span>
+  }
+}</pre>
+    <div class="note">⚠ <strong>not_supported</strong> is a dead end. Do not show a next-step input — show a helpdesk button instead.</div>
+  </div>
+
+  <hr class="divider" />
+
+  
+  <div class="endpoint">
+    <div class="endpoint-header">
+      <span class="method post">POST</span>
+      <span class="path">/conversation/next</span>
+      <span style="color:#57606a;font-size:12px">— step: collect_user_id</span>
+    </div>
+
+    <div class="section-label">Request Body</div>
+    <pre>{
+  <span class="key">"session_id"</span>: <span class="str">"6849a1b2c3d4e5f6a7b8c9d0"</span>,
+  <span class="key">"step_id"</span>:    <span class="str">"collect_user_id"</span>,
+  <span class="key">"value"</span>:      <span class="str">"6849a1b2c3d4e5f6a7b8c000"</span>  <span class="cmt">// MongoDB _id from the User collection</span>
+}</pre>
+
+    <div class="section-label">Response — user found</div>
+    <pre>{
+  <span class="key">"id"</span>: <span class="str">"..."</span>, <span class="key">"sessionId"</span>: <span class="str">"..."</span>, <span class="key">"status"</span>: <span class="str">"active"</span>,
+  <span class="key">"step"</span>: {
+    <span class="key">"id"</span>:       <span class="str">"collect_issue_type"</span>,
+    <span class="key">"type"</span>:     <span class="str">"collect_issue_type"</span>,
+    <span class="key">"question"</span>: <span class="str">"Hi John, what type of issue are you experiencing with OneMart?"</span>,
+    <span class="key">"options"</span>: [
+      { <span class="key">"label"</span>: <span class="str">"Login"</span>,       <span class="key">"value"</span>: <span class="str">"login"</span>       },
+      { <span class="key">"label"</span>: <span class="str">"Network"</span>,     <span class="key">"value"</span>: <span class="str">"network"</span>     },
+      { <span class="key">"label"</span>: <span class="str">"Printing"</span>,    <span class="key">"value"</span>: <span class="str">"printing"</span>    },
+      { <span class="key">"label"</span>: <span class="str">"Performance"</span>, <span class="key">"value"</span>: <span class="str">"performance"</span> }
+    ]
+  }
+}</pre>
+
+    <div class="section-label">Response — user not found</div>
+    <pre>{
+  <span class="key">"id"</span>: <span class="str">"..."</span>, <span class="key">"sessionId"</span>: <span class="str">"..."</span>, <span class="key">"status"</span>: <span class="str">"active"</span>,
+  <span class="key">"step"</span>: {
+    <span class="key">"id"</span>:       <span class="str">"user_not_found"</span>,
+    <span class="key">"type"</span>:     <span class="str">"user_not_found"</span>,
+    <span class="key">"question"</span>: <span class="str">"User ID not found. Please check and enter a valid User ID."</span>
+  }
+}</pre>
+    <div class="note">ℹ <strong>user_not_found</strong> — re-submit with the same <code>step_id: "collect_user_id"</code> after the user corrects their ID.</div>
+  </div>
+
+  <hr class="divider" />
+
+  
+  <div class="endpoint">
+    <div class="endpoint-header">
+      <span class="method post">POST</span>
+      <span class="path">/conversation/next</span>
+      <span style="color:#57606a;font-size:12px">— step: collect_issue_type</span>
+    </div>
+
+    <div class="section-label">Request Body</div>
+    <pre>{
+  <span class="key">"session_id"</span>: <span class="str">"6849a1b2c3d4e5f6a7b8c9d0"</span>,
+  <span class="key">"step_id"</span>:    <span class="str">"collect_issue_type"</span>,
+  <span class="key">"value"</span>:      <span class="str">"login"</span>   <span class="cmt">// "login" | "network" | "printing" | "performance"</span>
+}</pre>
+
+    <div class="section-label">Response</div>
+    <pre>{
+  <span class="key">"id"</span>: <span class="str">"..."</span>, <span class="key">"sessionId"</span>: <span class="str">"..."</span>, <span class="key">"status"</span>: <span class="str">"active"</span>,
+  <span class="key">"step"</span>: {
+    <span class="key">"id"</span>:         <span class="str">"troubleshooting_step"</span>,
+    <span class="key">"type"</span>:       <span class="str">"troubleshooting_step"</span>,
+    <span class="key">"question"</span>:   <span class="str">"Are you able to open the app?"</span>,
+    <span class="key">"stepIndex"</span>:  <span class="num">0</span>,
+    <span class="key">"totalSteps"</span>: <span class="num">7</span>
+  }
+}</pre>
+  </div>
+
+  <hr class="divider" />
+
+  
+  <div class="endpoint">
+    <div class="endpoint-header">
+      <span class="method post">POST</span>
+      <span class="path">/conversation/next</span>
+      <span style="color:#57606a;font-size:12px">— step: troubleshooting_step</span>
+    </div>
+    <p style="color:#57606a;font-size:13px;margin-bottom:10px">Repeat this call for each troubleshooting step. Send <strong>"yes"</strong> if the step resolved the issue, anything else to advance to the next step.</p>
+
+    <div class="section-label">Request Body</div>
+    <pre>{
+  <span class="key">"session_id"</span>: <span class="str">"6849a1b2c3d4e5f6a7b8c9d0"</span>,
+  <span class="key">"step_id"</span>:    <span class="str">"troubleshooting_step"</span>,
+  <span class="key">"value"</span>:      <span class="str">"no"</span>   <span class="cmt">// "yes" = resolved | anything else = not resolved, continue</span>
+}</pre>
+
+    <div class="section-label">Response — next step available</div>
+    <pre>{
+  <span class="key">"step"</span>: {
+    <span class="key">"id"</span>:         <span class="str">"troubleshooting_step"</span>,
+    <span class="key">"question"</span>:   <span class="str">"Are you seeing an error message on the login screen?"</span>,
+    <span class="key">"stepIndex"</span>:  <span class="num">1</span>,
+    <span class="key">"totalSteps"</span>: <span class="num">7</span>
+  }
+}</pre>
+
+    <div class="section-label">Response — resolved (value was "yes")</div>
+    <pre>{
+  <span class="key">"status"</span>: <span class="str">"completed"</span>,
+  <span class="key">"step"</span>: {
+    <span class="key">"id"</span>:       <span class="str">"complete"</span>,
+    <span class="key">"question"</span>: <span class="str">"Great — the issue has been resolved. Your conversation has been saved."</span>
+  }
+}</pre>
+
+    <div class="section-label">Response — all steps exhausted unresolved</div>
+    <pre>{
+  <span class="key">"status"</span>: <span class="str">"escalated"</span>,
+  <span class="key">"step"</span>: {
+    <span class="key">"id"</span>:       <span class="str">"escalate"</span>,
+    <span class="key">"question"</span>: <span class="str">"All troubleshooting steps completed without resolution. Escalated to support agent."</span>
+  }
+}</pre>
+  </div>
+
+  <hr class="divider" />
+
+  
+  <div class="endpoint">
+    <div class="endpoint-header">
+      <span class="method get">GET</span>
+      <span class="path">/conversation/:id</span>
+    </div>
+    <p style="color:#57606a;font-size:13px;margin-bottom:10px">Fetch the current state of a conversation. Returns the correct next step based on saved data — use on app resume / reconnect.</p>
+
+    <div class="section-label">Request</div>
+    <pre>GET /api/conversation/6849a1b2c3d4e5f6a7b8c9d0
+<span class="cmt">// No body required</span></pre>
+
+    <div class="section-label">Response</div>
+    <pre><span class="cmt">// Same shape as /next — returns whatever step should come next</span>
+{
+  <span class="key">"id"</span>:        <span class="str">"6849a1b2c3d4e5f6a7b8c9d0"</span>,
+  <span class="key">"sessionId"</span>: <span class="str">"6849a1b2c3d4e5f6a7b8c9d0"</span>,
+  <span class="key">"status"</span>:    <span class="str">"active"</span>,
+  <span class="key">"step"</span>: { <span class="cmt">/* next pending step */</span> }
+}</pre>
+  </div>
+
+  <hr class="divider" />
+
+  
+  <div class="endpoint">
+    <div class="endpoint-header">
+      <span class="method post">POST</span>
+      <span class="path">/conversation/next</span>
+      <span style="color:#57606a;font-size:12px">— abandon at any point</span>
+    </div>
+
+    <div class="section-label">Request Body</div>
+    <pre>{
+  <span class="key">"session_id"</span>: <span class="str">"6849a1b2c3d4e5f6a7b8c9d0"</span>,
+  <span class="key">"step_id"</span>:    <span class="str">"abandon"</span>,
+  <span class="key">"value"</span>:      <span class="str">""</span>
+}</pre>
+
+    <div class="section-label">Response</div>
+    <pre>{
+  <span class="key">"status"</span>: <span class="str">"abandoned"</span>,
+  <span class="key">"step"</span>: { <span class="key">"id"</span>: <span class="str">"abandoned"</span>, <span class="key">"question"</span>: <span class="str">"The conversation has been abandoned."</span> }
+}</pre>
+  </div>
+
+  <hr class="divider" />
+
+  
+  <h2 style="font-size:15px;font-weight:700;margin-bottom:12px">Step ID Reference</h2>
+  <p style="color:#57606a;font-size:13px;margin-bottom:12px">Use <code>step.id</code> from every response to decide what to render, and echo it back as <code>step_id</code> in the next request.</p>
+  <table>
+    <thead>
+      <tr>
+        <th>step.id</th>
+        <th>Render</th>
+        <th>Echo back as step_id?</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>collect_role</td>
+        <td>Radio / chip selector — 3 options from step.options</td>
+        <td>collect_role</td>
+      </tr>
+      <tr>
+        <td>collect_app</td>
+        <td>List — disable items where isSupporting: false</td>
+        <td>collect_app</td>
+      </tr>
+      <tr>
+        <td>collect_user_id</td>
+        <td>Free text input</td>
+        <td>collect_user_id</td>
+      </tr>
+      <tr>
+        <td>user_not_found</td>
+        <td>Show error, re-show free text input</td>
+        <td>collect_user_id</td>
+      </tr>
+      <tr>
+        <td>collect_issue_type</td>
+        <td>Radio / chip selector — 4 options from step.options</td>
+        <td>collect_issue_type</td>
+      </tr>
+      <tr>
+        <td>troubleshooting_step</td>
+        <td>Show question + Yes / No buttons + progress (stepIndex / totalSteps)</td>
+        <td>troubleshooting_step</td>
+      </tr>
+      <tr>
+        <td>complete</td>
+        <td>Success screen — no further input</td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <td>escalate</td>
+        <td>Escalation screen — show helpdesk contact</td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <td>not_supported</td>
+        <td>Dead end — show helpdesk message, no input</td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <td>abandoned</td>
+        <td>Session ended — show restart option</td>
+        <td>—</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <footer>Made with IBM Bob</footer>
+</div>
+</body>
+</html>

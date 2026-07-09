@@ -19,6 +19,8 @@ const productRoutes = require("./routes/productRoutes");
 const itemRoutes = require("./routes/itemRoutes");
 const restockRoutes = require("./routes/restockRoutes");
 const brokenProductRoutes = require("./routes/brokenProductRoutes");
+const conversationRoutes = require("./routes/conversationRoutes");
+const appRoutes = require("./routes/appRoutes");
 
 app.use("/api/auth", authRoutes);
 
@@ -28,6 +30,8 @@ app.use("/api/products", productRoutes);
 app.use("/api/items", itemRoutes);
 app.use("/api/restock", restockRoutes);
 app.use("/api/broken-products", brokenProductRoutes);
+app.use("/api/conversation", conversationRoutes);
+app.use("/api/apps", appRoutes);
 
 app.get("/", (req, res) => {
     res.send("Backend is running 🚀");
